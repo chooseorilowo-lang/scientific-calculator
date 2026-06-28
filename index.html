@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scientific Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="calculator">
+
+    <!-- Display -->
+    <div class="display-section">
+      <div class="expression" id="expression"></div>
+      <div class="display" id="display">0</div>
+      <div class="mode-indicator">
+        <span id="angleMode" class="badge">DEG</span>
+        <span id="shiftIndicator" class="badge hidden">SHIFT</span>
+        <span id="hypIndicator" class="badge hidden">HYP</span>
+        <span id="memIndicator" class="badge hidden">M</span>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="buttons">
+
+      <!-- Row 1: Mode / Memory / Shift -->
+      <button class="btn fn" id="shiftBtn"    onclick="toggleShift()">SHIFT</button>
+      <button class="btn fn" id="hypBtn"      onclick="toggleHyp()">HYP</button>
+      <button class="btn fn"                   onclick="toggleAngle()">DEG/RAD</button>
+      <button class="btn fn"                   onclick="memStore()">STO</button>
+      <button class="btn fn"                   onclick="memRecall()">RCL</button>
+      <button class="btn fn"                   onclick="memClear()">MC</button>
+      <button class="btn fn"                   onclick="memAdd()">M+</button>
+
+      <!-- Row 2: Trig -->
+      <button class="btn trig" id="sinBtn"    onclick="applyTrig('sin')">sin</button>
+      <button class="btn trig" id="cosBtn"    onclick="applyTrig('cos')">cos</button>
+      <button class="btn trig" id="tanBtn"    onclick="applyTrig('tan')">tan</button>
+      <button class="btn trig" id="asinBtn"   onclick="applyTrig('asin')">sin⁻¹</button>
+      <button class="btn trig" id="acosBtn"   onclick="applyTrig('acos')">cos⁻¹</button>
+      <button class="btn trig" id="atanBtn"   onclick="applyTrig('atan')">tan⁻¹</button>
+      <button class="btn trig"                onclick="applyTrig('cot')">cot</button>
+
+      <!-- Row 3: Log / Power / Root -->
+      <button class="btn sci"                 onclick="applyFn('log10')">log</button>
+      <button class="btn sci"                 onclick="applyFn('ln')">ln</button>
+      <button class="btn sci"                 onclick="applyFn('log2')">log₂</button>
+      <button class="btn sci"                 onclick="applyFn('exp')">eˣ</button>
+      <button class="btn sci"                 onclick="applyFn('10x')">10ˣ</button>
+      <button class="btn sci"                 onclick="applyFn('2x')">2ˣ</button>
+      <button class="btn sci"                 onclick="applyFn('sqrt')">√</button>
+
+      <!-- Row 4: More power / combinatorics -->
+      <button class="btn sci"                 onclick="applyFn('cbrt')">∛</button>
+      <button class="btn sci"                 onclick="insertOp('^')">xʸ</button>
+      <button class="btn sci"                 onclick="applyFn('sq')">x²</button>
+      <button class="btn sci"                 onclick="applyFn('cube')">x³</button>
+      <button class="btn sci"                 onclick="applyFn('inv')">1/x</button>
+      <button class="btn sci"                 onclick="applyFn('abs')">|x|</button>
+      <button class="btn sci"                 onclick="applyFn('fact')">n!</button>
+
+      <!-- Row 5: Constants / Special -->
+      <button class="btn const"               onclick="insertConst('PI')">π</button>
+      <button class="btn const"               onclick="insertConst('E')">e</button>
+      <button class="btn sci"                 onclick="applyFn('floor')">⌊x⌋</button>
+      <button class="btn sci"                 onclick="applyFn('ceil')">⌈x⌉</button>
+      <button class="btn sci"                 onclick="applyFn('round')">RND</button>
+      <button class="btn sci"                 onclick="applyFn('percent')">%</button>
+      <button class="btn sci"                 onclick="applyFn('negate')">+/−</button>
+
+      <!-- Row 6: Controls + Digits row 1 -->
+      <button class="btn clear"               onclick="allClear()">AC</button>
+      <button class="btn clear"               onclick="clearEntry()">CE</button>
+      <button class="btn clear"               onclick="backspace()">⌫</button>
+      <button class="btn op"                  onclick="insertOp('/')" >÷</button>
+      <button class="btn op"                  onclick="insertOp('*')" >×</button>
+      <button class="btn op"                  onclick="insertOp('mod')">mod</button>
+      <button class="btn op"                  onclick="insertChar('(')"> ( </button>
+
+      <!-- Row 7 -->
+      <button class="btn num"                 onclick="insertChar('7')">7</button>
+      <button class="btn num"                 onclick="insertChar('8')">8</button>
+      <button class="btn num"                 onclick="insertChar('9')">9</button>
+      <button class="btn op"                  onclick="insertOp('-')">−</button>
+      <button class="btn op"                  onclick="insertOp('+')">+</button>
+      <button class="btn sci"                 onclick="insertChar('E')">EXP</button>
+      <button class="btn op"                  onclick="insertChar(')')"> ) </button>
+
+      <!-- Row 8 -->
+      <button class="btn num"                 onclick="insertChar('4')">4</button>
+      <button class="btn num"                 onclick="insertChar('5')">5</button>
+      <button class="btn num"                 onclick="insertChar('6')">6</button>
+      <button class="btn sci"                 onclick="applyFn('nthRoot')">ʸ√x</button>
+      <button class="btn sci"                 onclick="applyFn('logBase')">logᵧx</button>
+      <button class="btn sci"                 onclick="applyFn('randint')">RAN#</button>
+      <button class="btn sci"                 onclick="applyFn('nPr')">nPr</button>
+
+      <!-- Row 9 -->
+      <button class="btn num"                 onclick="insertChar('1')">1</button>
+      <button class="btn num"                 onclick="insertChar('2')">2</button>
+      <button class="btn num"                 onclick="insertChar('3')">3</button>
+      <button class="btn sci"                 onclick="applyFn('nCr')">nCr</button>
+      <button class="btn sci"                 onclick="applyFn('gcd')">GCD</button>
+      <button class="btn sci"                 onclick="applyFn('lcm')">LCM</button>
+      <button class="btn sci"                 onclick="applyFn('sign')">SGN</button>
+
+      <!-- Row 10 -->
+      <button class="btn num zero"            onclick="insertChar('0')">0</button>
+      <button class="btn num"                 onclick="insertChar('.')">.</button>
+      <button class="btn op"                  onclick="insertChar('E')">×10ˣ</button>
+      <button class="btn op"                  onclick="insertOp('&')"  >AND</button>
+      <button class="btn op"                  onclick="insertOp('|')"  >OR</button>
+      <button class="btn op"                  onclick="insertOp('xor')">XOR</button>
+      <button class="btn equals"              onclick="calculate()"    >=</button>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
